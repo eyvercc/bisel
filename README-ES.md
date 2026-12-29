@@ -12,8 +12,8 @@
   </p>
 
   <p>
-    <a href="https://eyver.top/p/bisel/">Web</a> ·
-    <a href="https://eyver.top/p/bisel/">Ver el video</a> ·
+    <a href="https://eyver.top/bisel/es/">Web</a> ·
+    <a href="https://eyver.top/bisel/es/#film">Ver el video</a> ·
     <a href="#instalación">Instalación</a> ·
     <a href="#funciones">Funciones</a> ·
     <a href="#uso">Uso</a> ·

@@ -12,8 +12,8 @@
   </p>
 
   <p>
-    <a href="https://eyver.top/p/bisel/">网站</a> ·
-    <a href="https://eyver.top/p/bisel/">观看影片</a> ·
+    <a href="https://eyver.top/bisel/">网站</a> ·
+    <a href="https://eyver.top/bisel/#film">观看影片</a> ·
     <a href="#安装">安装</a> ·
     <a href="#功能">功能</a> ·
     <a href="#使用">使用</a> ·
