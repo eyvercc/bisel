@@ -34,8 +34,9 @@ for uuid in gnome-ui-tune@itstime.tech space-bar@luchrioh Vitals@CoreCoding.com 
 done
 check sudo apt-get check
 for app in vlc google-chrome-stable gnome-terminal; do check command -v "$app"; done
-for mime in image/png image/jpeg image/webp image/bmp image/tiff image/gif; do gio mime "$mime" | head -1; done >/tmp/viewers-after
-check diff -u "$HOME/.viewers" /tmp/viewers-after
+for mime in image/png image/jpeg image/webp image/bmp image/tiff image/gif; do
+  check grep -F ': io.github.eyvercc.macos27.Photos.desktop' <(LC_ALL=C.UTF-8 gio mime "$mime" | head -1)
+done
 # Check what is actually installed, independent of the installer's exit status.
 sums=dist
 if [[ $1 == public ]]; then sums=native; fi

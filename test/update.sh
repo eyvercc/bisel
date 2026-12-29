@@ -89,6 +89,9 @@ gsettings set $media custom-keybindings "['/mine/']"; rm "$templates/Text Docume
 sed -i /autoScroll/d "$profile/user.js"
 printf '[Desktop Entry]\nType=Application\nName=mine\nExec=true\nMimeType=text/plain;\n' > ~/.local/share/applications/mine-text.desktop
 gio mime text/plain mine-text.desktop >/dev/null
+[[ $(LC_ALL=C gio mime image/png) == *": io.github.eyvercc.macos27.Photos.desktop"* ]] || fail "pictures do not open in Photos"
+sed 's/text\/plain/image\/png/' ~/.local/share/applications/mine-text.desktop > ~/.local/share/applications/mine-viewer.desktop
+gio mime image/png mine-viewer.desktop >/dev/null
 command -v vlc >/dev/null || fail "the update does not bring VLC"
 sudo apt-get remove -y -qq vlc vlc-bin >/dev/null
 rm -rf "$extensions/gsconnect@andyholmes.github.io"
@@ -106,6 +109,7 @@ same "the length of the history" "$(dconf read /org/gnome/shell/extensions/clipb
 (( $(gnome-shell --version | grep -oE '[0-9]+' | head -1) < 45 )) || [[ ! -e $old_files && -e ~/.local/share/macos27/files-enabled ]] || fail "Files keeps the extension in Python"
 ! grep -q autoScroll "$profile/user.js" || fail "the wheel is back in Firefox"
 [[ $(LC_ALL=C gio mime text/plain) == *mine-text.desktop* ]] || fail "text is back in Notes"
+[[ $(LC_ALL=C gio mime image/png) == *": mine-viewer.desktop"* ]] || fail "pictures are back in Photos"
 ! command -v vlc >/dev/null || fail "VLC is back"
 ! systemctl is-enabled -q $wheel 2>/dev/null && ! systemctl is-active -q $wheel || fail "the service of the wheel is back"
 bash "$here/../install.sh" --restore

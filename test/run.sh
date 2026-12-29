@@ -50,12 +50,14 @@ launcher google-chrome 'Exec=/usr/bin/google-chrome-stable %U' '[Desktop Action 
 launcher com.brave.Browser 'Exec=/usr/bin/flatpak run --command=brave com.brave.Browser --enable-features=Mine @@u %U @@'
 launcher chromium 'Exec=/usr/bin/chromium %U'
 launcher vivaldi 'Exec=/usr/bin/vivaldi --enable-features=MiddleClickAutoscroll %U'
-# Text opens in the editor of the system, and Markdown in one that the user chose.
+# Text opens in the editor of the system, and Markdown and PNG in others that the user chose.
 launcher org.gnome.TextEditor 'Exec=/usr/bin/true %U' 'MimeType=text/plain;'
 launcher mine-markdown 'Exec=/usr/bin/true %U' 'MimeType=text/markdown;'
+launcher mine-viewer 'Exec=/usr/bin/true %U' 'MimeType=image/png;'
 sudo update-desktop-database -q /usr/share/applications 2>/dev/null || true
-gio mime text/plain org.gnome.TextEditor.desktop >/dev/null; gio mime text/markdown mine-markdown.desktop >/dev/null
+gio mime text/plain org.gnome.TextEditor.desktop >/dev/null; gio mime text/markdown mine-markdown.desktop >/dev/null; gio mime image/png mine-viewer.desktop >/dev/null
 opens() { LC_ALL=C gio mime "$1" | sed -n '1s/.*: //p'; }
+viewer=$(opens image/jpeg)
 
 dock=~/.local/share/gnome-shell/extensions/dash-to-dock@micxgx.gmail.com # what matters here is its style file
 mkdir -p "$dock"; echo mine > "$dock/stylesheet.css"
@@ -98,6 +100,7 @@ esac
 
 [[ $(opens text/plain) == io.github.eyvercc.macos27.Notes.desktop ]] || fail "text opens in $(opens text/plain)"
 [[ $(opens text/markdown) == mine-markdown.desktop ]] || fail "the application that the user chose for Markdown is now $(opens text/markdown)"
+for type in image/{jpeg,png,webp,bmp,tiff,gif}; do [[ $(opens $type) == io.github.eyvercc.macos27.Photos.desktop ]] || fail "$type opens in $(opens $type)"; done
 command -v vlc >/dev/null || fail "VLC is not installed"
 for variant in Light Dark-solid Dark-solid-alt-pink Light-alt-green-nord Dark-solid-pink-nord; do
   [[ -e ~/.local/share/themes/MacTahoe-$variant/gtk-3.0/gtk.css ]] || fail "variant $variant missing: $(ls ~/.local/share/themes)"
@@ -322,6 +325,7 @@ sudo install -m 755 "$here/../dist/macos27-notes-test" "$notes_dir/macos27-notes
 timeout 300 python3 "$here/notes.py" outside || bad=1
 timeout 300 python3 "$here/notes.py" inside en_US.UTF-8 default || bad=1
 timeout 300 python3 "$here/notes.py" inside es_ES.UTF-8 prefer-dark || bad=1
+gio mime image/png io.github.eyvercc.macos27.Photos.desktop >/dev/null # the test of Notes changed it
 interface set color-scheme default
 stop || fail "GNOME Shell does not end"
 [[ -n ${PART:-} ]] || part snip templates keys windows widgets lights control freeze glass photos
@@ -388,5 +392,6 @@ left=$(find ~/.local/share/{dbus-1,applications,nautilus-python} -iname "*gsconn
 [[ -s ~/.local/share/macos27-notes/notes.db ]] || fail "the notes of the user are gone"
 [[ ! -e ~/.bisel && -z $(find ~/.local/share ~/.config -lname '*/.bisel/*') ]] || fail "our folder or its links are still there"
 [[ $(opens text/plain) == org.gnome.TextEditor.desktop && $(opens text/markdown) == mine-markdown.desktop ]] || fail "after restoring, text opens in $(opens text/plain)"
+[[ $(opens image/png) == mine-viewer.desktop && $(opens image/jpeg) == "$viewer" ]] || fail "after restoring, pictures open in $(opens image/png) and $(opens image/jpeg)"
 (( bad == 0 )) || fail "see above"
 echo "OK $(gnome-shell --version)"

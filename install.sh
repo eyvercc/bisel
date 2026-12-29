@@ -42,6 +42,7 @@ main() {
   photos_program=/usr/local/share/macos27-photos
   photos_profile=/etc/apparmor.d/macos27-photos
   photos_menu=$HOME/.config/global-menu/shortcuts/apps/macos27-photos.json
+  photos_before=$data/macos27/photo-viewer # the applications that opened pictures before Photos
   # What the last install left, to tell it from what the user changed: its settings, its extensions and the options of the theme.
   last=$data/macos27/last
   setup=$data/macos27/macos27-setup # stays there for --restore, which has no copy of the sources
@@ -831,10 +832,23 @@ default_notes() { # Text opens in Notes instead of the editor of the system. Onc
   install -D -m 644 "$work/text-editor" "$notes_before"
 }
 
+default_photos() { # Pictures open in Photos. Once: later updates leave the viewer that the user chooses.
+  local type
+  [[ ! -e $photos_before ]] || return 0
+  while read -r type _; do
+    gio mime "$type" "$photos_app.desktop" >/dev/null || warn "Pictures of type $type keep their application."
+  done < "$work/photo-viewer"
+  install -D -m 644 "$work/photo-viewer" "$photos_before"
+}
+
 add_photos() {
-  local known=
+  local known='' type before
   [[ -z $update || ! -e $last/photos ]] || known=1
   [[ -z $known || ( -x $photos_program/macos27-photos && -e /usr/local/share/applications/$photos_app.desktop ) ]] || return 0
+  for type in image/{jpeg,png,webp,bmp,tiff,gif}; do # before its launcher arrives, which could already make it the default
+    before=$(opens "$type")
+    echo "$type ${before/#$photos_app.desktop/}"
+  done > "$work/photo-viewer"
   if ! native_program macos27-photos; then
     failure "Could not obtain a verified copy of Photos. The previous installation was left in place."
     return 0
@@ -844,14 +858,10 @@ add_photos() {
   sudo install -D -m 644 -t "$photos_program" "$source/photos/index.html" "$source"/{LICENSE,THIRD_PARTY_LICENSES.txt}
   sudo install -m 755 "$work/macos27-photos" "$photos_program/macos27-photos.new"
   sudo mv -f "$photos_program/macos27-photos.new" "$photos_program/macos27-photos"
-  local type before=()
-  for type in image/{jpeg,png,webp,bmp,tiff,gif}; do before+=("$type $(opens "$type")"); done
   sudo install -D -m 644 -t /usr/local/share/applications "$source/photos/$photos_app.desktop"
   sudo install -D -m 644 -t /usr/local/share/icons/hicolor/scalable/apps "$source/photos/$photos_app.svg"
   sudo update-desktop-database -q /usr/local/share/applications
-  for type in "${before[@]}"; do # Photos edits, and pictures still open in the viewer that they had.
-    [[ -z ${type#* } || $(opens "${type% *}") != "$photos_app.desktop" || ${type#* } == "$photos_app.desktop" ]] || gio mime "${type% *}" "${type#* }" >/dev/null || true
-  done
+  default_photos
   if [[ -e /etc/apparmor.d/abi/4.0 ]]; then
     sudo install -m 644 "$source/photos/apparmor" "$photos_profile"
     sudo apparmor_parser -r "$photos_profile" 2>/dev/null || echo "    Photos will open after a restart."
@@ -878,14 +888,17 @@ add_player() { # VLC, once: an update does not bring back one that the user remo
   touch "$mark"
 }
 
-remove_notes() {
+opens_again() { # APP FILE: what APP still opens goes back to the application that FILE says
   local type before
-  if [[ -e $notes_before ]]; then
-    while read -r type before; do
-      [[ -z $before || $(opens "$type") != "$notes_app.desktop" ]] || gio mime "$type" "$before" >/dev/null || true
-    done < "$notes_before"
-    rm -f "$notes_before"
-  fi
+  [[ -e $2 ]] || return 0
+  while read -r type before; do
+    [[ -z $before || $(opens "$type") != "$1.desktop" ]] || gio mime "$type" "$before" >/dev/null || true
+  done < "$2"
+  rm -f "$2"
+}
+
+remove_notes() {
+  opens_again "$notes_app" "$notes_before"
   rm -f "$notes_menu" "$data/macos27/vlc"
   [[ -e $notes_program ]] || return 0
   [[ ! -e $notes_profile ]] || sudo apparmor_parser -R "$notes_profile" 2>/dev/null || true
@@ -895,6 +908,7 @@ remove_notes() {
 }
 
 remove_photos() {
+  opens_again "$photos_app" "$photos_before"
   rm -f "$photos_menu"
   rm -rf "$data/macos27-photos/models"
   [[ ! -e $data/macos27-photos/originals ]] || echo "    Your original photos stay in your home folder."

@@ -147,7 +147,7 @@ def files():
         picture['Edit'].do_action(0)
     until('a picture can be edited', windows)
     viewer = subprocess.run(['gio', 'mime', 'image/png'], env={**os.environ, 'XDG_CURRENT_DESKTOP': 'GNOME' if vm else 'ubuntu:GNOME', 'LANG': 'C.UTF-8'}, capture_output=True, text=True).stdout.splitlines()[0]
-    check('pictures still open where they did', 'macos27' not in viewer, viewer)
+    check('pictures open in Photos', 'macos27.Photos' in viewer, viewer)
     until('and it opens in Photos', lambda: ev(f'{WINDOW}.meta_window.get_title()') == 'a b.png'); time.sleep(2); shot('files-opened')
     subprocess.run(['pkill', '-f', APP]); subprocess.run(['nautilus', '-q'], stderr=subprocess.DEVNULL)
     until('it is closed', lambda: not windows())

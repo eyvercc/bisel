@@ -89,7 +89,9 @@ A notes app of its own, restyled after the Notes of macOS. It opens where you le
 
 ### Photos
 
-Right-click a picture in Files and choose *Edit* to crop, straighten and rotate it, adjust its light and colour, add a filter, draw on it, remove objects, blur or change the background, or add a light. Removing objects, the background and the lights use AI models that run on your computer: the first time, it asks before downloading them and says how big they are. Your pictures never leave it. *Revert* brings back the original after saving.
+Pictures (JPEG, PNG, WebP, BMP, TIFF and GIF) open in Photos with a double click. To use another viewer, choose it in *Open With…* in Files: updates respect it. An animated GIF shows only its first frame.
+
+In Photos you can crop, straighten and rotate it, adjust its light and colour, add a filter, draw on it, remove objects, blur or change the background, or add a light. Removing objects, the background and the lights use AI models that run on your computer: the first time, it asks before downloading them and says how big they are. Your pictures never leave it. *Revert* brings back the original after saving.
 
 *Format* saves it as JPEG, PNG, WebP, TIFF or BMP, next to the original, which stays as it is. In Files, *Convert to* does the same without opening anything, with several files at once, and also with videos (MP4, MOV, MKV, WebM, or only their sound as MP3) and with sounds (MP3, M4A, WAV, FLAC, OGG). A video that already fits in the new format is copied without losing quality, which takes seconds; the others are encoded again, with a bar and a button to cancel. Files with transparent parts get a white background in JPEG and BMP, and of an animated picture only its first frame is converted.
 
@@ -225,7 +227,7 @@ On a fresh Debian 13 with GNOME, the [Debian setup guide (Spanish)](DEBIAN-ES.md
 | **See what you copied** | <kbd>Super</kbd>+<kbd>V</kbd> |
 | **Arrange a window** | <kbd>Super</kbd>+<kbd>Z</kbd>, or drag it to a side or a corner |
 | **See all the windows** | <kbd>Super</kbd>+<kbd>Tab</kbd> |
-| **Edit a photo** | Right-click it in Files and choose *Edit* |
+| **Edit a photo** | Double-click it in Files, or right-click it and choose *Edit* |
 | **Change the format of pictures, videos or sounds** | Right-click them in Files and choose *Convert to* |
 | **Change the glass or the icons** | *Settings > Appearance*, from GNOME 46 |
 | **Change between light and dark** | The Dark Style switch in the Control Center |
@@ -371,7 +373,7 @@ curl -fsSL https://raw.githubusercontent.com/eyvercc/bisel/main/install.sh | bas
 
 Everything Bisel adds to your home is in one hidden folder, `~/.bisel`; where GNOME needs it in another place there is a link. Files that only work in their own place stay there: browser profiles, Flatpak permissions, your document templates, the fonts and, where snaps are installed, the icons. Going back removes the folder and its links. Your notes, your original photos and the saved settings go to `~/.local/share`.
 
-Your previous default browser and text editor come back; Chrome with its data and VLC stay installed.
+Your previous default browser, text editor and picture viewer come back; Chrome with its data and VLC stay installed.
 
 It also puts back the login screen of Arch, Ubuntu or Debian and removes Notes, but not what you wrote in it, the templates that are still empty and the ports that it opened in the firewall for the phone. Then log out and back in. The extensions, themes, icons and packages stay on the disk, unused.
 

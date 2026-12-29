@@ -89,7 +89,9 @@ Una aplicación de notas propia, rediseñada al estilo de Notas de macOS. Se abr
 
 ### Photos
 
-En Archivos, haz clic derecho en una imagen y elige *Editar* para recortarla, enderezarla y girarla, ajustar su luz y su color, ponerle un filtro, dibujar encima, quitar objetos, desenfocar o cambiar el fondo o añadir una luz. Quitar objetos, el fondo y las luces usan modelos de IA que funcionan en tu equipo: la primera vez pregunta antes de descargarlos y dice cuánto ocupan, y tus imágenes nunca salen de él. *Volver al original* recupera la imagen de antes, incluso después de guardar.
+Las imágenes (JPEG, PNG, WebP, BMP, TIFF y GIF) se abren en Photos con doble clic. Si prefieres otro visor, elígelo en *Abrir con…* de Archivos: las actualizaciones lo respetan. De un GIF animado solo se ve el primer cuadro.
+
+En Photos puedes recortar, enderezar y girar la imagen, ajustar su luz y su color, ponerle un filtro, dibujar encima, quitar objetos, desenfocar o cambiar el fondo o añadir una luz. Quitar objetos, el fondo y las luces usan modelos de IA que funcionan en tu equipo: la primera vez pregunta antes de descargarlos y dice cuánto ocupan, y tus imágenes nunca salen de él. *Volver al original* recupera la imagen de antes, incluso después de guardar.
 
 *Formato* la guarda como JPEG, PNG, WebP, TIFF o BMP junto al original, que se queda como está. En Archivos, *Convertir a* hace lo mismo sin abrir nada, con varios archivos a la vez, y también con videos (MP4, MOV, MKV, WebM o solo su sonido en MP3) y con audios (MP3, M4A, WAV, FLAC, OGG). Un video que ya sirve para el formato nuevo se copia sin perder calidad, en segundos; los demás se codifican de nuevo, con una barra de progreso y un botón para cancelar. Lo transparente queda blanco en JPEG y BMP, y de una imagen animada solo se convierte el primer cuadro.
 
@@ -225,7 +227,7 @@ Con un Debian 13 y GNOME recién instalado, la [posinstalación de Debian](DEBIA
 | **Ver lo que copiaste** | <kbd>Super</kbd>+<kbd>V</kbd> |
 | **Colocar una ventana** | <kbd>Super</kbd>+<kbd>Z</kbd>, o arrástrala a un lado o a una esquina |
 | **Ver todas las ventanas** | <kbd>Super</kbd>+<kbd>Tab</kbd> |
-| **Editar una foto** | Clic derecho en Archivos y *Editar* |
+| **Editar una foto** | Doble clic en Archivos, o clic derecho y *Editar* |
 | **Cambiar el formato de imágenes, videos o audios** | Clic derecho en Archivos y *Convertir a* |
 | **Cambiar el vidrio o los iconos** | *Configuración > Apariencia*, desde GNOME 46 |
 | **Pasar de claro a oscuro** | El interruptor Estilo oscuro del Centro de control |
@@ -371,7 +373,7 @@ curl -fsSL https://raw.githubusercontent.com/eyvercc/bisel/main/install.sh | bas
 
 Todo lo que Bisel añade a tu carpeta personal está en una sola carpeta oculta, `~/.bisel`; donde GNOME lo necesita en otro sitio hay un enlace. Lo que solo funciona en su lugar se queda allí: los perfiles de los navegadores, los permisos de Flatpak, tus plantillas de documentos, las fuentes y, si hay snaps instalados, los iconos. Al volver atrás se quitan la carpeta y sus enlaces. Tus notas, tus fotos originales y los ajustes guardados pasan a `~/.local/share`.
 
-Vuelven tu navegador y tu editor de texto predeterminados de antes; Chrome, con sus datos, y VLC se quedan instalados.
+Vuelven tu navegador, tu editor de texto y tu visor de imágenes predeterminados de antes; Chrome, con sus datos, y VLC se quedan instalados.
 
 También devuelve la pantalla de inicio de sesión de Arch, Ubuntu o Debian y quita Notes, pero no lo que escribiste en ella, las plantillas que sigan vacías y los puertos que abrió en el cortafuegos para el teléfono. Después cierra la sesión y vuelve a entrar. Las extensiones, los temas, los iconos y los paquetes se quedan en el disco, sin usarse.
 

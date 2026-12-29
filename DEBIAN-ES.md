@@ -41,7 +41,7 @@ Este script oculta las notificaciones en la pantalla de bloqueo. El tiempo antes
 
 ### Fotos
 
-En Archivos, haz clic derecho sobre una imagen y elige **Editar** para recortarla, mejorarla, ponerle un filtro o quitar un objeto. Para quitar un objeto, rodéalo en **Reparar**: la primera vez pide permiso para descargar el modelo, que funciona en tu equipo. Con **Volver al original** recuperas la imagen aunque ya la hayas guardado. El doble clic sigue abriendo tu visor de siempre.
+En Archivos, haz doble clic en una imagen para abrirla en Fotos y recortarla, mejorarla, ponerle un filtro o quitar un objeto. Para quitar un objeto, rodéalo en **Reparar**: la primera vez pide permiso para descargar el modelo, que funciona en tu equipo. Con **Volver al original** recuperas la imagen aunque ya la hayas guardado. Si prefieres otro visor, elígelo en **Abrir con…**: las actualizaciones lo respetan.
 
 ![Fotos en Debian con una imagen abierta](.github/shots/debian-photos.jpg)
 

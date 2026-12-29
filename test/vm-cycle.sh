@@ -92,6 +92,7 @@ PY
     original
     diff -u "$state/settings" <(settings)
     [[ $(gsettings get org.gnome.shell enabled-extensions) != *macos27* ]]
+    diff -u ~/.viewers <(for mime in image/png image/jpeg image/webp image/bmp image/tiff image/gif; do LC_ALL=C.UTF-8 gio mime "$mime" | head -1; done)
     ;;
   *) exit 2 ;;
 esac
