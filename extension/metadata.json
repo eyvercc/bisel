@@ -1,0 +1,7 @@
+{
+  "uuid": "macos27@eyvercc",
+  "name": "Bisel",
+  "version-name": "1.7.0",
+  "description": "Mission Control over the whole wallpaper, volume in the corner, snipping bar and automatic scrolling.",
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"]
+}
