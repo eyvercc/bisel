@@ -89,7 +89,7 @@ Una aplicación de notas propia, rediseñada al estilo de Notas de macOS. Se abr
 
 ### Photos
 
-Las imágenes (JPEG, PNG, WebP, BMP, TIFF y GIF) se abren en Photos con doble clic. Si prefieres otro visor, elígelo en *Abrir con…* de Archivos: las actualizaciones lo respetan. De un GIF animado solo se ve el primer cuadro.
+Las imágenes (JPEG, PNG, WebP, BMP y TIFF) se abren en Photos con doble clic. Si prefieres otro visor, elígelo en *Abrir con…* de Archivos: las actualizaciones lo respetan. Los GIF se siguen abriendo con el visor que tenías, porque Photos solo muestra su primer cuadro.
 
 En Photos puedes recortar, enderezar y girar la imagen, ajustar su luz y su color, ponerle un filtro, dibujar encima, quitar objetos, desenfocar o cambiar el fondo o añadir una luz. Quitar objetos, el fondo y las luces usan modelos de IA que funcionan en tu equipo: la primera vez pregunta antes de descargarlos y dice cuánto ocupan, y tus imágenes nunca salen de él. *Volver al original* recupera la imagen de antes, incluso después de guardar.
 

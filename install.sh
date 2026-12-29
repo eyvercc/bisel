@@ -834,11 +834,17 @@ default_notes() { # Text opens in Notes instead of the editor of the system. Onc
 
 default_photos() { # Pictures open in Photos. Once: later updates leave the viewer that the user chooses.
   local type
-  [[ ! -e $photos_before ]] || return 0
-  while read -r type _; do
-    gio mime "$type" "$photos_app.desktop" >/dev/null || warn "Pictures of type $type keep their application."
-  done < "$work/photo-viewer"
-  install -D -m 644 "$work/photo-viewer" "$photos_before"
+  if [[ ! -e $photos_before ]]; then
+    while read -r type _; do
+      [[ $type == image/gif ]] || gio mime "$type" "$photos_app.desktop" >/dev/null || warn "Pictures of type $type keep their application."
+    done < "$work/photo-viewer"
+    install -D -m 644 "$work/photo-viewer" "$photos_before"
+  fi
+  # GIFs go back to the viewer that they had, because Photos shows only their first frame: its launcher or Bisel 1.7.1 could have taken them.
+  if grep '^image/gif ' "$photos_before" > "$work/gif-viewer"; then
+    opens_again "$photos_app" "$work/gif-viewer"
+    sed -i '/^image\/gif /d' "$photos_before"
+  fi
 }
 
 add_photos() {

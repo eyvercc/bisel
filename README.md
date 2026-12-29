@@ -89,7 +89,7 @@ A notes app of its own, restyled after the Notes of macOS. It opens where you le
 
 ### Photos
 
-Pictures (JPEG, PNG, WebP, BMP, TIFF and GIF) open in Photos with a double click. To use another viewer, choose it in *Open With…* in Files: updates respect it. An animated GIF shows only its first frame.
+Pictures (JPEG, PNG, WebP, BMP and TIFF) open in Photos with a double click. To use another viewer, choose it in *Open With…* in Files: updates respect it. GIFs keep opening in the viewer that you had, because Photos shows only their first frame.
 
 In Photos you can crop, straighten and rotate it, adjust its light and colour, add a filter, draw on it, remove objects, blur or change the background, or add a light. Removing objects, the background and the lights use AI models that run on your computer: the first time, it asks before downloading them and says how big they are. Your pictures never leave it. *Revert* brings back the original after saving.
 

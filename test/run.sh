@@ -53,11 +53,11 @@ launcher vivaldi 'Exec=/usr/bin/vivaldi --enable-features=MiddleClickAutoscroll 
 # Text opens in the editor of the system, and Markdown and PNG in others that the user chose.
 launcher org.gnome.TextEditor 'Exec=/usr/bin/true %U' 'MimeType=text/plain;'
 launcher mine-markdown 'Exec=/usr/bin/true %U' 'MimeType=text/markdown;'
-launcher mine-viewer 'Exec=/usr/bin/true %U' 'MimeType=image/png;'
+launcher mine-viewer 'Exec=/usr/bin/true %U' 'MimeType=image/png;image/gif;'
 sudo update-desktop-database -q /usr/share/applications 2>/dev/null || true
 gio mime text/plain org.gnome.TextEditor.desktop >/dev/null; gio mime text/markdown mine-markdown.desktop >/dev/null; gio mime image/png mine-viewer.desktop >/dev/null
 opens() { LC_ALL=C gio mime "$1" | sed -n '1s/.*: //p'; }
-viewer=$(opens image/jpeg)
+viewer=$(opens image/jpeg) gif_viewer=$(opens image/gif)
 
 dock=~/.local/share/gnome-shell/extensions/dash-to-dock@micxgx.gmail.com # what matters here is its style file
 mkdir -p "$dock"; echo mine > "$dock/stylesheet.css"
@@ -100,7 +100,8 @@ esac
 
 [[ $(opens text/plain) == io.github.eyvercc.macos27.Notes.desktop ]] || fail "text opens in $(opens text/plain)"
 [[ $(opens text/markdown) == mine-markdown.desktop ]] || fail "the application that the user chose for Markdown is now $(opens text/markdown)"
-for type in image/{jpeg,png,webp,bmp,tiff,gif}; do [[ $(opens $type) == io.github.eyvercc.macos27.Photos.desktop ]] || fail "$type opens in $(opens $type)"; done
+for type in image/{jpeg,png,webp,bmp,tiff}; do [[ $(opens $type) == io.github.eyvercc.macos27.Photos.desktop ]] || fail "$type opens in $(opens $type)"; done
+[[ -n $gif_viewer && $(opens image/gif) == "$gif_viewer" ]] || fail "GIFs open in $(opens image/gif) instead of $gif_viewer"
 command -v vlc >/dev/null || fail "VLC is not installed"
 for variant in Light Dark-solid Dark-solid-alt-pink Light-alt-green-nord Dark-solid-pink-nord; do
   [[ -e ~/.local/share/themes/MacTahoe-$variant/gtk-3.0/gtk.css ]] || fail "variant $variant missing: $(ls ~/.local/share/themes)"
@@ -392,6 +393,6 @@ left=$(find ~/.local/share/{dbus-1,applications,nautilus-python} -iname "*gsconn
 [[ -s ~/.local/share/macos27-notes/notes.db ]] || fail "the notes of the user are gone"
 [[ ! -e ~/.bisel && -z $(find ~/.local/share ~/.config -lname '*/.bisel/*') ]] || fail "our folder or its links are still there"
 [[ $(opens text/plain) == org.gnome.TextEditor.desktop && $(opens text/markdown) == mine-markdown.desktop ]] || fail "after restoring, text opens in $(opens text/plain)"
-[[ $(opens image/png) == mine-viewer.desktop && $(opens image/jpeg) == "$viewer" ]] || fail "after restoring, pictures open in $(opens image/png) and $(opens image/jpeg)"
+[[ $(opens image/png) == mine-viewer.desktop && $(opens image/jpeg) == "$viewer" && $(opens image/gif) == "$gif_viewer" ]] || fail "after restoring, pictures open in $(opens image/png), $(opens image/jpeg) and $(opens image/gif)"
 (( bad == 0 )) || fail "see above"
 echo "OK $(gnome-shell --version)"
